@@ -1,0 +1,85 @@
+{
+ "n_clips": 15,
+ "n_correct": 15,
+ "n_controls": 4,
+ "controls_published": 0,
+ "detail": [
+  [
+   "Rhinolophus rouxii",
+   201,
+   true
+  ],
+  [
+   "Rhinolophus rouxii",
+   202,
+   true
+  ],
+  [
+   "Rhinolophus rouxii",
+   203,
+   true
+  ],
+  [
+   "Pipistrellus ceylonicus",
+   201,
+   true
+  ],
+  [
+   "Pipistrellus ceylonicus",
+   202,
+   true
+  ],
+  [
+   "Pipistrellus ceylonicus",
+   203,
+   true
+  ],
+  [
+   "Scotophilus heathii",
+   201,
+   true
+  ],
+  [
+   "Scotophilus heathii",
+   202,
+   true
+  ],
+  [
+   "Scotophilus heathii",
+   203,
+   true
+  ],
+  [
+   "Montecincla cachinnans",
+   201,
+   true
+  ],
+  [
+   "Montecincla cachinnans",
+   202,
+   true
+  ],
+  [
+   "Montecincla cachinnans",
+   203,
+   true
+  ],
+  [
+   "Ficedula nigrorufa",
+   201,
+   true
+  ],
+  [
+   "Ficedula nigrorufa",
+   202,
+   true
+  ],
+  [
+   "Ficedula nigrorufa",
+   203,
+   true
+  ]
+ ],
+ "measured_at": "2026-12-31 10:24 UTC",
+ "fingerprint": "086566c83ae4a7d0819a1c78c89c698d47eaede5102f5e875c429a65bb5627e6"
+}

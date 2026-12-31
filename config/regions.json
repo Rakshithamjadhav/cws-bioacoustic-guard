@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "approximate": true,
+    "how_to_read": "Coarse, hand-placed corridors: a region is every point within buffer_km of its ridge line(s). They are NOT official boundaries and NOT IUCN range polygons. Replace with real polygons (CWS GIS layers or IUCN range shapefiles) before relying on edge cases. Coordinates are [lat, lon].",
+    "pan_india": "Pan-India is a coarse rectangle around India [lat_min, lon_min, lat_max, lon_max]; it does not exclude Nepal, Bangladesh, Bhutan or northern Sri Lanka."
+  },
+  "regions": {
+    "Western Ghats": {
+      "buffer_km": 60,
+      "ridges": [[[21.0, 73.6], [20.0, 73.5], [19.4, 73.7], [18.75, 73.45], [17.92, 73.66], [16.9, 73.9], [15.96, 74.0],
+                  [15.05, 74.4], [14.3, 74.7], [13.5, 75.1], [12.67, 75.65], [11.97, 75.97], [11.4, 76.6], [10.9, 76.7],
+                  [10.35, 77.05], [9.45, 77.2], [8.63, 77.25], [8.1, 77.45]]]
+    },
+    "Eastern Ghats": {
+      "buffer_km": 60,
+      "ridges": [[[20.3, 84.0], [19.0, 84.4], [18.3, 83.0], [17.6, 82.0], [17.0, 81.3], [16.1, 78.9], [15.0, 79.1],
+                  [13.7, 79.4], [12.6, 78.8], [11.8, 78.2], [11.3, 78.3], [10.2, 77.95]],
+                 [[11.8, 78.2], [11.97, 77.15]]]
+    },
+    "Pan-India": {"bbox": [8.0, 68.0, 35.7, 97.5]}
+  }
+}

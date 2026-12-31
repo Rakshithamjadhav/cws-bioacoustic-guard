@@ -1,0 +1,24 @@
+# Core pipeline + tests (all exercised by the test suite)
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn      # offline bird baseline
+
+# UI
+streamlit>=1.35
+
+# Optional, for best bird accuracy. Run locally with internet; check the birdnetlib README for the
+# TensorFlow / tflite-runtime wheel that matches your Python version.
+# birdnetlib
+# librosa
+# resampy
+# audioread
+# tensorflow
+# audioop-lts     # Python 3.13+ only
+
+# Optional, fast soxr_hq resampling for BirdNET (used by default when installed; without it birdnetlib resamples itself)
+# soxr
+
+# Optional, to read Xeno-canto MP3 files (decoder)
+# soundfile

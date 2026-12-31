@@ -1,0 +1,170 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "last_reviewed": "2026-12-22",
+    "iucn_status_codes": ["CR", "EN", "VU", "NT", "LC", "DD", "NE"],
+    "how_to_read": "iucn_verified=true means the status was checked against the cited source on last_reviewed. false means it is a best-effort placeholder and MUST be checked on iucnredlist.org before it drives triage priority. Same rule for region_verified.",
+    "priority_review": "true = never auto-verify and put at the top of the expert queue regardless of IUCN status (e.g. Data Deficient but known from very few sites).",
+    "xc_queries": "Xeno-canto v3 tag fragments tried in order until one returns results. Xeno-canto follows its own taxonomy, so synonyms are listed as fallbacks. Script appends quality/country tags."
+  },
+  "species": [
+    {
+      "scientific_name": "Ficedula nigrorufa", "common_name": "Black-and-orange Flycatcher", "group": "birds",
+      "xc_queries": ["gen:Ficedula sp:nigrorufa"],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/species/factsheet/black-and-orange-flycatcher-ficedula-nigrorufa/details",
+      "regions": ["Western Ghats"], "region_verified": true, "priority_review": false,
+      "notes": "Near Threatened until 2016, Least Concern since 2017. Western Ghats endemic (Nilgiris, Palnis and adjoining hills)."
+    },
+    {
+      "scientific_name": "Montecincla cachinnans", "common_name": "Nilgiri Laughingthrush (BirdLife: Nilgiri Chilappan)", "group": "birds",
+      "xc_queries": ["gen:Montecincla sp:cachinnans", "gen:Trochalopteron sp:cachinnans", "gen:Strophocincla sp:cachinnans", "en:\"Nilgiri Laughingthrush\""],
+      "iucn_status": "NT", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/species/factsheet/nilgiri-chilappan-montecincla-cachinnans",
+      "regions": ["Western Ghats"], "region_verified": true, "priority_review": false,
+      "notes": "Near Threatened (some older sources say Endangered). Nilgiri Hills plus a small disjunct population in the Palakkad-Siruvani hills."
+    },
+    {
+      "scientific_name": "Cyornis pallidipes", "common_name": "White-bellied Blue Flycatcher", "group": "birds",
+      "xc_queries": ["gen:Cyornis sp:pallidipes", "en:\"White-bellied Blue Flycatcher\""],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/chinnar-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false,
+      "notes": "Spelling is pallidipes, NOT pallipes."
+    },
+    {
+      "scientific_name": "Myophonus horsfieldii", "common_name": "Malabar Whistling Thrush", "group": "birds",
+      "xc_queries": ["gen:Myophonus sp:horsfieldii"],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/mathikettan-shola-national-park-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Eumyias albicaudatus", "common_name": "Nilgiri Flycatcher", "group": "birds",
+      "xc_queries": ["gen:Eumyias sp:albicaudatus"],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/mathikettan-shola-national-park-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Sholicola albiventris", "common_name": "White-bellied Sholakili", "group": "birds",
+      "xc_queries": ["gen:Sholicola sp:albiventris", "en:\"White-bellied Sholakili\"", "en:\"White-bellied Blue Robin\""],
+      "iucn_status": "NT", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/mathikettan-shola-national-park-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false,
+      "notes": "Older name: White-bellied Shortwing / Blue Robin."
+    },
+    {
+      "scientific_name": "Sholicola major", "common_name": "Nilgiri Sholakili", "group": "birds",
+      "xc_queries": ["gen:Sholicola sp:major", "en:\"Nilgiri Sholakili\"", "en:\"Nilgiri Blue Robin\""],
+      "iucn_status": "NT", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/talakaveri-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Columba elphinstonii", "common_name": "Nilgiri Wood-pigeon", "group": "birds",
+      "xc_queries": ["gen:Columba sp:elphinstonii"],
+      "iucn_status": "VU", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/mathikettan-shola-national-park-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false,
+      "notes": "Only Vulnerable species on the starter bird list."
+    },
+    {
+      "scientific_name": "Schoenicola platyurus", "common_name": "Broad-tailed Grassbird", "group": "birds",
+      "xc_queries": ["gen:Schoenicola sp:platyurus"],
+      "iucn_status": "NT", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/talakaveri-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Brachypodius priocephalus", "common_name": "Grey-headed Bulbul", "group": "birds",
+      "xc_queries": ["gen:Brachypodius sp:priocephalus", "gen:Pycnonotus sp:priocephalus"],
+      "iucn_status": "NT", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/talakaveri-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Psittacula columboides", "common_name": "Malabar Parakeet", "group": "birds",
+      "xc_queries": ["gen:Psittacula sp:columboides", "gen:Nicopsitta sp:columboides", "en:\"Malabar Parakeet\""],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/talakaveri-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false,
+      "notes": "BirdLife lists it as Nicopsitta columboides; Xeno-canto may use either genus."
+    },
+    {
+      "scientific_name": "Dendrocitta leucogastra", "common_name": "White-bellied Treepie", "group": "birds",
+      "xc_queries": ["gen:Dendrocitta sp:leucogastra"],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/talakaveri-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Leptocoma minima", "common_name": "Crimson-backed Sunbird", "group": "birds",
+      "xc_queries": ["gen:Leptocoma sp:minima", "gen:Nectarinia sp:minima"],
+      "iucn_status": "LC", "iucn_verified": true,
+      "iucn_source": "https://datazone.birdlife.org/site/factsheet/talakaveri-wildlife-sanctuary-iba-india/details",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": false, "notes": ""
+    },
+    {
+      "scientific_name": "Culicicapa ceylonensis", "common_name": "Grey-headed Canary-Flycatcher", "group": "birds",
+      "xc_queries": ["gen:Culicicapa sp:ceylonensis"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Western Ghats", "Eastern Ghats", "Pan-India"], "region_verified": false, "priority_review": false,
+      "notes": "Widespread; status not checked this session."
+    },
+    {
+      "scientific_name": "Merops leschenaulti", "common_name": "Chestnut-headed Bee-eater", "group": "birds",
+      "xc_queries": ["gen:Merops sp:leschenaulti"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Western Ghats", "Eastern Ghats"], "region_verified": false, "priority_review": false,
+      "notes": "Status not checked this session."
+    },
+
+    {
+      "scientific_name": "Otomops wroughtoni", "common_name": "Wroughton's Free-tailed Bat", "group": "bats",
+      "xc_queries": ["gen:Otomops sp:wroughtoni"],
+      "iucn_status": "DD", "iucn_verified": true,
+      "iucn_source": "https://www.iucnredlist.org/species/15646/22112971",
+      "regions": ["Western Ghats"], "region_verified": false, "priority_review": true,
+      "notes": "Data Deficient (2016), formerly Critically Endangered. Very few known colonies (Barapede cave, Western Ghats; also Meghalaya). Treated as top-priority for expert review despite DD."
+    },
+    {
+      "scientific_name": "Rhinolophus rouxii", "common_name": "Rufous Horseshoe Bat", "group": "bats",
+      "xc_queries": ["gen:Rhinolophus sp:rouxii"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Western Ghats", "Eastern Ghats"], "region_verified": false, "priority_review": false,
+      "notes": "Status unverified. Some authors split Indian populations (e.g. R. indorouxii)."
+    },
+    {
+      "scientific_name": "Rhinolophus lepidus", "common_name": "Blyth's Horseshoe Bat", "group": "bats",
+      "xc_queries": ["gen:Rhinolophus sp:lepidus"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Pan-India"], "region_verified": false, "priority_review": false, "notes": "Status unverified."
+    },
+    {
+      "scientific_name": "Hipposideros pomona", "common_name": "Andersen's Leaf-nosed Bat", "group": "bats",
+      "xc_queries": ["gen:Hipposideros sp:pomona"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Western Ghats", "Eastern Ghats"], "region_verified": false, "priority_review": false, "notes": "Status unverified."
+    },
+    {
+      "scientific_name": "Pipistrellus ceylonicus", "common_name": "Kelaart's Pipistrelle", "group": "bats",
+      "xc_queries": ["gen:Pipistrellus sp:ceylonicus"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Pan-India"], "region_verified": false, "priority_review": false, "notes": "Status unverified."
+    },
+    {
+      "scientific_name": "Miniopterus fuliginosus", "common_name": "Eastern Bent-winged Bat", "group": "bats",
+      "xc_queries": ["gen:Miniopterus sp:fuliginosus", "gen:Miniopterus sp:schreibersii"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Pan-India"], "region_verified": false, "priority_review": false,
+      "notes": "Status unverified. Taxonomy has changed (formerly within M. schreibersii)."
+    },
+    {
+      "scientific_name": "Scotophilus heathii", "common_name": "Greater Asiatic Yellow House Bat", "group": "bats",
+      "xc_queries": ["gen:Scotophilus sp:heathii"],
+      "iucn_status": "LC", "iucn_verified": false, "iucn_source": null,
+      "regions": ["Pan-India"], "region_verified": false, "priority_review": false, "notes": "Status unverified."
+    }
+  ]
+}

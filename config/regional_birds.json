@@ -1,0 +1,3042 @@
+{
+ "_meta": {
+  "purpose": "L3 geofence of the autonomous watchdog (cws/autonomous.py), STRICT: only birds in 'allowlist' (or listed under 'synonyms') can pass. Every other species in the world is rejected, whatever its confidence. A species that also has a range corridor in species_config.json must be inside it.",
+  "how_it_was_built": "'occurrence model': BirdNET V2.4's eBird-based species model, all seasons, threshold 0.03, at 15 Western Ghats and 9 Eastern Ghats sites (sites_w / sites_e = number of sites). Kept if expected at 2 or more sites; then sea-coast birds, model spill-over from the far north and Sri Lanka, and foreign birds that are at most rare visitors were removed by hand. 'curated': added by hand, including forest birds and vultures the model misses.",
+  "sites_w": {
+   "Nilgiris": [
+    11.403,
+    76.695
+   ],
+   "Wayanad": [
+    11.68,
+    76.13
+   ],
+   "Silent Valley": [
+    11.13,
+    76.43
+   ],
+   "Anamalai": [
+    10.32,
+    76.95
+   ],
+   "Munnar": [
+    10.09,
+    77.06
+   ],
+   "Periyar": [
+    9.47,
+    77.23
+   ],
+   "Agasthyamalai": [
+    8.62,
+    77.25
+   ],
+   "Coorg": [
+    12.34,
+    75.8
+   ],
+   "Kudremukh": [
+    13.13,
+    75.25
+   ],
+   "Agumbe": [
+    13.5,
+    75.09
+   ],
+   "Dandeli": [
+    15.25,
+    74.62
+   ],
+   "Goa Mollem": [
+    15.38,
+    74.23
+   ],
+   "Amboli": [
+    15.96,
+    74.0
+   ],
+   "Mahabaleshwar": [
+    17.92,
+    73.66
+   ],
+   "Bhimashankar": [
+    19.07,
+    73.54
+   ]
+  },
+  "sites_e": {
+   "Araku": [
+    18.33,
+    82.87
+   ],
+   "Simlipal": [
+    21.85,
+    86.33
+   ],
+   "Mahendragiri": [
+    18.97,
+    84.37
+   ],
+   "Papikonda": [
+    17.6,
+    81.5
+   ],
+   "Nallamala": [
+    15.9,
+    78.9
+   ],
+   "Seshachalam": [
+    13.75,
+    79.35
+   ],
+   "Yercaud": [
+    11.78,
+    78.21
+   ],
+   "Kolli Hills": [
+    11.27,
+    78.35
+   ],
+   "Biligiri": [
+    11.98,
+    77.13
+   ]
+  },
+  "l2_target": "true = also eligible for the lower-confidence Ghats rule of L2 (kept to the original target list on purpose).",
+  "synonyms": "BirdNET V2.4 label (or older name) -> allowlist name.",
+  "non_birds": "BirdNET V2.4 labels that are not birds (frogs, insects, mammals, machines). Rejected by L3, but they do not count as a foreign bird in the dominance check.",
+  "not_in_birdnet_v2_4": [
+   "Montecincla cachinnans",
+   "Montecincla jerdoni",
+   "Montecincla meridionalis",
+   "Columba elphinstonii"
+  ],
+  "last_reviewed": "2026-12-31",
+  "caveat": "NOT yet checked by an ornithologist. A real Ghats bird missing here is rejected, and can also cause its whole recording to be rejected: have the list reviewed and add what is missing. Species found worldwide (House Sparrow, Barn Swallow, Rock Pigeon, ...) are on it because they do occur in the Ghats, so a foreign recording of one of those cannot be recognised as foreign by name."
+ },
+ "allowlist": [
+  {
+   "scientific_name": "Myophonus horsfieldii",
+   "common_name": "Malabar Whistling Thrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cyornis pallidipes",
+   "common_name": "White-bellied Blue Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cyornis tickelliae",
+   "common_name": "Tickell's Blue Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Montecincla cachinnans",
+   "common_name": "Nilgiri Laughingthrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Montecincla fairbanki",
+   "common_name": "Palani Laughingthrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Montecincla meridionalis",
+   "common_name": "Ashambu Laughingthrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Montecincla jerdoni",
+   "common_name": "Banasura Laughingthrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Sholicola major",
+   "common_name": "Nilgiri Sholakili",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Sholicola albiventris",
+   "common_name": "White-bellied Sholakili",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pellorneum ruficeps",
+   "common_name": "Puff-throated Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ficedula nigrorufa",
+   "common_name": "Black-and-orange Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Eumyias albicaudatus",
+   "common_name": "Nilgiri Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Culicicapa ceylonensis",
+   "common_name": "Grey-headed Canary-Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Geokichla citrina",
+   "common_name": "Orange-headed Thrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Turdus simillimus",
+   "common_name": "Indian Blackbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cinnyris minimus",
+   "common_name": "Crimson-backed Sunbird (Small Sunbird)",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cinnyris asiaticus",
+   "common_name": "Purple Sunbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cinnyris lotenius",
+   "common_name": "Loten's Sunbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Leptocoma zeylonica",
+   "common_name": "Purple-rumped Sunbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dicaeum concolor",
+   "common_name": "Nilgiri Flowerpecker",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dicaeum agile",
+   "common_name": "Thick-billed Flowerpecker",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Chloropsis jerdoni",
+   "common_name": "Jerdon's Leafbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Chloropsis aurifrons",
+   "common_name": "Golden-fronted Leafbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pycnonotus jocosus",
+   "common_name": "Red-whiskered Bulbul",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pycnonotus cafer",
+   "common_name": "Red-vented Bulbul",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Rubigula gularis",
+   "common_name": "Flame-throated Bulbul",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Iole indica",
+   "common_name": "Yellow-browed Bulbul",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hypsipetes ganeesa",
+   "common_name": "Square-tailed Black Bulbul",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dicrurus paradiseus",
+   "common_name": "Greater Racket-tailed Drongo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dicrurus leucophaeus",
+   "common_name": "Ashy Drongo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dicrurus aeneus",
+   "common_name": "Bronzed Drongo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dicrurus caerulescens",
+   "common_name": "White-bellied Drongo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Copsychus saularis",
+   "common_name": "Oriental Magpie-Robin",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Copsychus fulicatus",
+   "common_name": "Indian Robin",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Monticola solitarius",
+   "common_name": "Blue Rock Thrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Monticola cinclorhyncha",
+   "common_name": "Blue-capped Rock Thrush",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Larvivora brunnea",
+   "common_name": "Indian Blue Robin",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Rhopocichla atriceps",
+   "common_name": "Dark-fronted Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dumetia hyperythra",
+   "common_name": "Tawny-bellied Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Turdoides subrufa",
+   "common_name": "Rufous Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Turdoides striata",
+   "common_name": "Jungle Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Argya malcolmi",
+   "common_name": "Large Grey Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pomatorhinus horsfieldii",
+   "common_name": "Indian Scimitar-Babbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Alcippe poioicephala",
+   "common_name": "Brown-cheeked Fulvetta",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Orthotomus sutorius",
+   "common_name": "Common Tailorbird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Prinia hodgsonii",
+   "common_name": "Grey-breasted Prinia",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Prinia socialis",
+   "common_name": "Ashy Prinia",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Prinia inornata",
+   "common_name": "Plain Prinia",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cisticola juncidis",
+   "common_name": "Zitting Cisticola",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phylloscopus trochiloides",
+   "common_name": "Greenish Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phylloscopus nitidus",
+   "common_name": "Green Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phylloscopus occipitalis",
+   "common_name": "Western Crowned Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phylloscopus magnirostris",
+   "common_name": "Large-billed Leaf Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phylloscopus tytleri",
+   "common_name": "Tytler's Leaf Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phylloscopus collybita",
+   "common_name": "Common Chiffchaff",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Acrocephalus dumetorum",
+   "common_name": "Blyth's Reed Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Acrocephalus agricola",
+   "common_name": "Paddyfield Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Iduna caligata",
+   "common_name": "Booted Warbler",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Sylvia curruca",
+   "common_name": "Lesser Whitethroat",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hirundo rustica",
+   "common_name": "Barn Swallow",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cecropis daurica",
+   "common_name": "Red-rumped Swallow",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Muscicapa dauurica",
+   "common_name": "Asian Brown Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ficedula superciliaris",
+   "common_name": "Ultramarine Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Eumyias thalassinus",
+   "common_name": "Verditer Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Terpsiphone paradisi",
+   "common_name": "Indian Paradise-Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Rhipidura aureola",
+   "common_name": "White-browed Fantail",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hypothymis azurea",
+   "common_name": "Black-naped Monarch",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Tephrodornis pondicerianus",
+   "common_name": "Common Woodshrike",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Lanius schach",
+   "common_name": "Long-tailed Shrike",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Lanius cristatus",
+   "common_name": "Brown Shrike",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Oriolus kundoo",
+   "common_name": "Indian Golden Oriole",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Oriolus xanthornus",
+   "common_name": "Black-hooded Oriole",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dendrocitta vagabunda",
+   "common_name": "Rufous Treepie",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dendrocitta leucogastra",
+   "common_name": "White-bellied Treepie",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Corvus macrorhynchos",
+   "common_name": "Large-billed Crow",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Corvus splendens",
+   "common_name": "House Crow",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Acridotheres tristis",
+   "common_name": "Common Myna",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Acridotheres fuscus",
+   "common_name": "Jungle Myna",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Gracula indica",
+   "common_name": "Southern Hill Myna",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ploceus philippinus",
+   "common_name": "Baya Weaver",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Lonchura punctulata",
+   "common_name": "Scaly-breasted Munia",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Passer domesticus",
+   "common_name": "House Sparrow",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Anthus hodgsoni",
+   "common_name": "Olive-backed Pipit",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Motacilla cinerea",
+   "common_name": "Grey Wagtail",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dendronanthus indicus",
+   "common_name": "Forest Wagtail",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psilopogon viridis",
+   "common_name": "White-cheeked Barbet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psilopogon malabaricus",
+   "common_name": "Malabar Barbet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psilopogon haemacephalus",
+   "common_name": "Coppersmith Barbet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psilopogon zeylanicus",
+   "common_name": "Brown-headed Barbet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dinopium benghalense",
+   "common_name": "Black-rumped Flameback",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Chrysocolaptes guttacristatus",
+   "common_name": "Greater Flameback",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Micropternus brachyurus",
+   "common_name": "Rufous Woodpecker",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dryocopus javensis",
+   "common_name": "White-bellied Woodpecker",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Yungipicus nanus",
+   "common_name": "Brown-capped Pygmy Woodpecker",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Harpactes fasciatus",
+   "common_name": "Malabar Trogon",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Merops leschenaulti",
+   "common_name": "Chestnut-headed Bee-eater",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Merops orientalis",
+   "common_name": "Green Bee-eater",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Halcyon smyrnensis",
+   "common_name": "White-throated Kingfisher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Alcedo atthis",
+   "common_name": "Common Kingfisher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Eudynamys scolopaceus",
+   "common_name": "Asian Koel",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cuculus micropterus",
+   "common_name": "Indian Cuckoo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hierococcyx varius",
+   "common_name": "Common Hawk-Cuckoo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cacomantis passerinus",
+   "common_name": "Grey-bellied Cuckoo",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Centropus sinensis",
+   "common_name": "Greater Coucal",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Columba elphinstonii",
+   "common_name": "Nilgiri Wood-Pigeon",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Treron affinis",
+   "common_name": "Grey-fronted Green-Pigeon",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Treron phoenicopterus",
+   "common_name": "Yellow-footed Green-Pigeon",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Chalcophaps indica",
+   "common_name": "Asian Emerald Dove",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Spilopelia chinensis",
+   "common_name": "Spotted Dove",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psittacula krameri",
+   "common_name": "Rose-ringed Parakeet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psittacula columboides",
+   "common_name": "Malabar Parakeet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Psittacula cyanocephala",
+   "common_name": "Plum-headed Parakeet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Loriculus vernalis",
+   "common_name": "Vernal Hanging-Parrot",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Glaucidium radiatum",
+   "common_name": "Jungle Owlet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Strix ocellata",
+   "common_name": "Mottled Wood-Owl",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ninox scutulata",
+   "common_name": "Brown Boobook",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Gallus sonneratii",
+   "common_name": "Grey Junglefowl",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Gallus gallus",
+   "common_name": "Red Junglefowl",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Galloperdix spadicea",
+   "common_name": "Red Spurfowl",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Perdicula asiatica",
+   "common_name": "Jungle Bush-Quail",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pavo cristatus",
+   "common_name": "Indian Peafowl",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Aegithina tiphia",
+   "common_name": "Common Iora",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pericrocotus flammeus",
+   "common_name": "Scarlet Minivet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pericrocotus cinnamomeus",
+   "common_name": "Small Minivet",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Irena puella",
+   "common_name": "Asian Fairy-bluebird",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Sitta frontalis",
+   "common_name": "Velvet-fronted Nuthatch",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Machlolophus aplonotus",
+   "common_name": "Indian Yellow Tit",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Parus cinereus",
+   "common_name": "Cinereous Tit",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Zosterops palpebrosus",
+   "common_name": "Indian White-eye",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Saxicola caprata",
+   "common_name": "Pied Bushchat",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pycnonotus luteolus",
+   "common_name": "White-browed Bulbul",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pitta brachyura",
+   "common_name": "Indian Pitta",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cyornis rubeculoides",
+   "common_name": "Blue-throated Blue Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Muscicapa muttui",
+   "common_name": "Brown-breasted Flycatcher",
+   "l2_target": true,
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Accipiter badius",
+   "common_name": "Shikra",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Accipiter nisus",
+   "common_name": "Eurasian Sparrowhawk",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Accipiter trivirgatus",
+   "common_name": "Crested Goshawk",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Acridotheres ginginianus",
+   "common_name": "Bank Myna",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Acrocephalus stentoreus",
+   "common_name": "Clamorous Reed Warbler",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Actitis hypoleucos",
+   "common_name": "Common Sandpiper",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Aethopyga vigorsii",
+   "common_name": "Vigors's Sunbird",
+   "source": "occurrence model",
+   "sites_w": 7,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Alauda gulgula",
+   "common_name": "Oriental Skylark",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Alaudala raytal",
+   "common_name": "Sand Lark",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 3
+  },
+  {
+   "scientific_name": "Amandava amandava",
+   "common_name": "Red Avadavat",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Amaurornis phoenicurus",
+   "common_name": "White-breasted Waterhen",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ammomanes phoenicura",
+   "common_name": "Rufous-tailed Lark",
+   "source": "occurrence model",
+   "sites_w": 8,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anas acuta",
+   "common_name": "Northern Pintail",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anas crecca",
+   "common_name": "Green-winged Teal",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anas poecilorhyncha",
+   "common_name": "Indian Spot-billed Duck",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anastomus oscitans",
+   "common_name": "Asian Openbill",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anhinga melanogaster",
+   "common_name": "Oriental Darter",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anser indicus",
+   "common_name": "Bar-headed Goose",
+   "source": "occurrence model",
+   "sites_w": 6,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anthracoceros albirostris",
+   "common_name": "Oriental Pied-Hornbill",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Anthracoceros coronatus",
+   "common_name": "Malabar Pied-Hornbill",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anthus campestris",
+   "common_name": "Tawny Pipit",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anthus godlewskii",
+   "common_name": "Blyth's Pipit",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anthus richardi",
+   "common_name": "Richard's Pipit",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anthus roseatus",
+   "common_name": "Rosy Pipit",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Anthus rufulus",
+   "common_name": "Paddyfield Pipit",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Anthus similis",
+   "common_name": "Long-billed Pipit",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Anthus trivialis",
+   "common_name": "Tree Pipit",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Apus affinis",
+   "common_name": "Little Swift",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Apus melba",
+   "common_name": "Alpine Swift",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Aquila nipalensis",
+   "common_name": "Steppe Eagle",
+   "source": "occurrence model",
+   "sites_w": 3,
+   "sites_e": 7
+  },
+  {
+   "scientific_name": "Arachnothera longirostra",
+   "common_name": "Little Spiderhunter",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Ardea alba",
+   "common_name": "Great Egret",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ardea cinerea",
+   "common_name": "Gray Heron",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ardea intermedia",
+   "common_name": "Intermediate Egret",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ardea purpurea",
+   "common_name": "Purple Heron",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ardeola grayii",
+   "common_name": "Indian Pond-Heron",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Argya affinis",
+   "common_name": "Yellow-billed Babbler",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Argya caudata",
+   "common_name": "Common Babbler",
+   "source": "occurrence model",
+   "sites_w": 6,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Artamus fuscus",
+   "common_name": "Ashy Woodswallow",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Asio flammeus",
+   "common_name": "Short-eared Owl",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Athene brama",
+   "common_name": "Spotted Owlet",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Aviceda jerdoni",
+   "common_name": "Jerdon's Baza",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Aythya ferina",
+   "common_name": "Common Pochard",
+   "source": "occurrence model",
+   "sites_w": 10,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Aythya fuligula",
+   "common_name": "Tufted Duck",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Aythya nyroca",
+   "common_name": "Ferruginous Duck",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Brachypodius priocephalus",
+   "common_name": "Gray-headed Bulbul",
+   "source": "occurrence model",
+   "sites_w": 11,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Bubo bengalensis",
+   "common_name": "Rock Eagle-Owl",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 7
+  },
+  {
+   "scientific_name": "Bubulcus ibis",
+   "common_name": "Cattle Egret",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Burhinus indicus",
+   "common_name": "Indian Thick-knee",
+   "source": "occurrence model",
+   "sites_w": 7,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Butastur teesa",
+   "common_name": "White-eyed Buzzard",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Butorides striata",
+   "common_name": "Striated Heron",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Cacomantis merulinus",
+   "common_name": "Plaintive Cuckoo",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Cacomantis sonneratii",
+   "common_name": "Banded Bay Cuckoo",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Calidris minuta",
+   "common_name": "Little Stint",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Calidris pugnax",
+   "common_name": "Ruff",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Calidris temminckii",
+   "common_name": "Temminck's Stint",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Calliope calliope",
+   "common_name": "Siberian Rubythroat",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Caprimulgus affinis",
+   "common_name": "Savanna Nightjar",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Caprimulgus asiaticus",
+   "common_name": "Indian Nightjar",
+   "source": "occurrence model",
+   "sites_w": 6,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Caprimulgus atripennis",
+   "common_name": "Jerdon's Nightjar",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Caprimulgus indicus",
+   "common_name": "Jungle Nightjar",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Caprimulgus macrurus",
+   "common_name": "Large-tailed Nightjar",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 3
+  },
+  {
+   "scientific_name": "Carpodacus erythrinus",
+   "common_name": "Common Rosefinch",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Centropus bengalensis",
+   "common_name": "Lesser Coucal",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Ceryle rudis",
+   "common_name": "Pied Kingfisher",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Charadrius dubius",
+   "common_name": "Little Ringed Plover",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Chlidonias hybrida",
+   "common_name": "Whiskered Tern",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Chlidonias leucopterus",
+   "common_name": "White-winged Tern",
+   "source": "occurrence model",
+   "sites_w": 10,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Chroicocephalus brunnicephalus",
+   "common_name": "Brown-headed Gull",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Chroicocephalus ridibundus",
+   "common_name": "Black-headed Gull",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Chrysocolaptes festivus",
+   "common_name": "White-naped Woodpecker",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Chrysomma sinense",
+   "common_name": "Yellow-eyed Babbler",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ciconia nigra",
+   "common_name": "Black Stork",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Circaetus gallicus",
+   "common_name": "Short-toed Snake-Eagle",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Circus aeruginosus",
+   "common_name": "Eurasian Marsh-Harrier",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Circus macrourus",
+   "common_name": "Pallid Harrier",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Circus melanoleucos",
+   "common_name": "Pied Harrier",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 7
+  },
+  {
+   "scientific_name": "Circus pygargus",
+   "common_name": "Montagu's Harrier",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Clamator coromandus",
+   "common_name": "Chestnut-winged Cuckoo",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Clamator jacobinus",
+   "common_name": "Pied Cuckoo",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Clanga clanga",
+   "common_name": "Greater Spotted Eagle",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Columba livia",
+   "common_name": "Rock Pigeon",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Copsychus malabaricus",
+   "common_name": "White-rumped Shama",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Coracias benghalensis",
+   "common_name": "Indian Roller",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Coracias garrulus",
+   "common_name": "European Roller",
+   "source": "occurrence model",
+   "sites_w": 8,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Coracina macei",
+   "common_name": "Large Cuckooshrike",
+   "source": "occurrence model",
+   "sites_w": 3,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Coturnix coromandelica",
+   "common_name": "Rain Quail",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 7
+  },
+  {
+   "scientific_name": "Cuculus canorus",
+   "common_name": "Common Cuckoo",
+   "source": "occurrence model",
+   "sites_w": 13,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Cypsiurus balasiensis",
+   "common_name": "Asian Palm-Swift",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Dendrocopos macei",
+   "common_name": "Fulvous-breasted Woodpecker",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Dendrocygna javanica",
+   "common_name": "Lesser Whistling-Duck",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Dicaeum erythrorhynchos",
+   "common_name": "Pale-billed Flowerpecker",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Dicrurus hottentottus",
+   "common_name": "Hair-crested Drongo",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Dicrurus macrocercus",
+   "common_name": "Black Drongo",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Egretta garzetta",
+   "common_name": "Little Egret",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Elanus caeruleus",
+   "common_name": "Black-winged Kite",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Emberiza bruniceps",
+   "common_name": "Red-headed Bunting",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Emberiza buchanani",
+   "common_name": "Gray-necked Bunting",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Emberiza lathami",
+   "common_name": "Crested Bunting",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Emberiza melanocephala",
+   "common_name": "Black-headed Bunting",
+   "source": "occurrence model",
+   "sites_w": 7,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Emberiza stewarti",
+   "common_name": "White-capped Bunting",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Eremopterix griseus",
+   "common_name": "Ashy-crowned Sparrow-Lark",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Esacus recurvirostris",
+   "common_name": "Great Thick-knee",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Euodice malabarica",
+   "common_name": "Indian Silverbill",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Falco amurensis",
+   "common_name": "Amur Falcon",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Falco peregrinus",
+   "common_name": "Peregrine Falcon",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Falco subbuteo",
+   "common_name": "Eurasian Hobby",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Falco tinnunculus",
+   "common_name": "Eurasian Kestrel",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ficedula albicilla",
+   "common_name": "Taiga Flycatcher",
+   "source": "occurrence model",
+   "sites_w": 9,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ficedula parva",
+   "common_name": "Red-breasted Flycatcher",
+   "source": "occurrence model",
+   "sites_w": 13,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Francolinus francolinus",
+   "common_name": "Black Francolin",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 3
+  },
+  {
+   "scientific_name": "Francolinus pictus",
+   "common_name": "Painted Francolin",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Fulica atra",
+   "common_name": "Eurasian Coot",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Galerida deva",
+   "common_name": "Tawny Lark",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Galerida malabarica",
+   "common_name": "Malabar Lark",
+   "source": "occurrence model",
+   "sites_w": 11,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Gallicrex cinerea",
+   "common_name": "Watercock",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Gallinago gallinago",
+   "common_name": "Common Snipe",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Gallinago stenura",
+   "common_name": "Pin-tailed Snipe",
+   "source": "occurrence model",
+   "sites_w": 13,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Gallinula chloropus",
+   "common_name": "Eurasian Moorhen",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Gelochelidon nilotica",
+   "common_name": "Gull-billed Tern",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Glareola lactea",
+   "common_name": "Small Pratincole",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Glareola maldivarum",
+   "common_name": "Oriental Pratincole",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Gracula religiosa",
+   "common_name": "Common Hill Myna",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Gracupica contra",
+   "common_name": "Asian Pied Starling",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Gymnoris xanthocollis",
+   "common_name": "Yellow-throated Sparrow",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Halcyon pileata",
+   "common_name": "Black-capped Kingfisher",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Haliaeetus ichthyaetus",
+   "common_name": "Gray-headed Fish-Eagle",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Haliastur indus",
+   "common_name": "Brahminy Kite",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Hemicircus canente",
+   "common_name": "Heart-spotted Woodpecker",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Hemiprocne coronata",
+   "common_name": "Crested Treeswift",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Hemipus picatus",
+   "common_name": "Bar-winged Flycatcher-shrike",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Hieraaetus pennatus",
+   "common_name": "Booted Eagle",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Himantopus himantopus",
+   "common_name": "Black-winged Stilt",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Hirundo smithii",
+   "common_name": "Wire-tailed Swallow",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Hydrophasianus chirurgus",
+   "common_name": "Pheasant-tailed Jacana",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ictinaetus malaiensis",
+   "common_name": "Black Eagle",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Iduna rama",
+   "common_name": "Sykes's Warbler",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ixobrychus cinnamomeus",
+   "common_name": "Cinnamon Bittern",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ixobrychus flavicollis",
+   "common_name": "Black Bittern",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Ixobrychus sinensis",
+   "common_name": "Yellow Bittern",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Jynx torquilla",
+   "common_name": "Eurasian Wryneck",
+   "source": "occurrence model",
+   "sites_w": 13,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ketupa zeylonensis",
+   "common_name": "Brown Fish-Owl",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Lalage melanoptera",
+   "common_name": "Black-headed Cuckooshrike",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Lalage melaschistos",
+   "common_name": "Black-winged Cuckooshrike",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Lanius isabellinus",
+   "common_name": "Isabelline Shrike",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Lanius vittatus",
+   "common_name": "Bay-backed Shrike",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Leiopicus mahrattensis",
+   "common_name": "Yellow-crowned Woodpecker",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Lewinia striata",
+   "common_name": "Slaty-breasted Rail",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Limosa limosa",
+   "common_name": "Black-tailed Godwit",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Lonchura malacca",
+   "common_name": "Tricolored Munia",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Lonchura striata",
+   "common_name": "White-rumped Munia",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Luscinia svecica",
+   "common_name": "Bluethroat",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Mareca penelope",
+   "common_name": "Eurasian Wigeon",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Mareca strepera",
+   "common_name": "Gadwall",
+   "source": "occurrence model",
+   "sites_w": 8,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Megalurus palustris",
+   "common_name": "Striated Grassbird",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 3
+  },
+  {
+   "scientific_name": "Merops philippinus",
+   "common_name": "Blue-tailed Bee-eater",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Metopidius indicus",
+   "common_name": "Bronze-winged Jacana",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Microcarbo niger",
+   "common_name": "Little Cormorant",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Milvus migrans",
+   "common_name": "Black Kite",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Mirafra affinis",
+   "common_name": "Jerdon's Bushlark",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Mirafra erythroptera",
+   "common_name": "Indian Bushlark",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Mixornis gularis",
+   "common_name": "Pin-striped Tit-Babbler",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Motacilla alba",
+   "common_name": "White Wagtail",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Motacilla citreola",
+   "common_name": "Citrine Wagtail",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Motacilla flava",
+   "common_name": "Western Yellow Wagtail",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Motacilla maderaspatensis",
+   "common_name": "White-browed Wagtail",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Mycteria leucocephala",
+   "common_name": "Painted Stork",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Netta rufina",
+   "common_name": "Red-crested Pochard",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Nettapus coromandelianus",
+   "common_name": "Cotton Pygmy-Goose",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Nisaetus cirrhatus",
+   "common_name": "Changeable Hawk-Eagle",
+   "source": "occurrence model",
+   "sites_w": 6,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Numenius arquata",
+   "common_name": "Eurasian Curlew",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Nycticorax nycticorax",
+   "common_name": "Black-crowned Night-Heron",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Nyctyornis athertoni",
+   "common_name": "Blue-bearded Bee-eater",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Ocyceros birostris",
+   "common_name": "Indian Gray Hornbill",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ocyceros griseus",
+   "common_name": "Malabar Gray Hornbill",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Oenanthe fusca",
+   "common_name": "Brown Rock Chat",
+   "source": "occurrence model",
+   "sites_w": 3,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Oenanthe isabellina",
+   "common_name": "Isabelline Wheatear",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Oriolus chinensis",
+   "common_name": "Black-naped Oriole",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Ortygornis pondicerianus",
+   "common_name": "Gray Francolin",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Otus bakkamoena",
+   "common_name": "Indian Scops-Owl",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Otus sunia",
+   "common_name": "Oriental Scops-Owl",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Pandion haliaetus",
+   "common_name": "Osprey",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Pastor roseus",
+   "common_name": "Rosy Starling",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Pelargopsis capensis",
+   "common_name": "Stork-billed Kingfisher",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Perdicula argoondah",
+   "common_name": "Rock Bush-Quail",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Pericrocotus erythropygius",
+   "common_name": "White-bellied Minivet",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 0
+  },
+  {
+   "scientific_name": "Pericrocotus speciosus",
+   "common_name": "Scarlet Minivet",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Pernis ptilorhynchus",
+   "common_name": "Oriental Honey-buzzard",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Petrochelidon fluvicola",
+   "common_name": "Streak-throated Swallow",
+   "source": "occurrence model",
+   "sites_w": 10,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Phaenicophaeus tristis",
+   "common_name": "Green-billed Malkoha",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Phaenicophaeus viridirostris",
+   "common_name": "Blue-faced Malkoha",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Phalacrocorax carbo",
+   "common_name": "Great Cormorant",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Phoenicurus ochruros",
+   "common_name": "Black Redstart",
+   "source": "occurrence model",
+   "sites_w": 11,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Phylloscopus affinis",
+   "common_name": "Tickell's Leaf Warbler",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Phylloscopus griseolus",
+   "common_name": "Sulphur-bellied Warbler",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Phylloscopus humei",
+   "common_name": "Hume's Warbler",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Picumnus innominatus",
+   "common_name": "Speckled Piculet",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Picus canus",
+   "common_name": "Gray-headed Woodpecker",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Picus chlorolophus",
+   "common_name": "Lesser Yellownape",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Picus xanthopygaeus",
+   "common_name": "Streak-throated Woodpecker",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Platalea leucorodia",
+   "common_name": "Eurasian Spoonbill",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Plegadis falcinellus",
+   "common_name": "Glossy Ibis",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ploceus manyar",
+   "common_name": "Streaked Weaver",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Pluvialis fulva",
+   "common_name": "Pacific Golden-Plover",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Podiceps cristatus",
+   "common_name": "Great Crested Grebe",
+   "source": "occurrence model",
+   "sites_w": 5,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Porphyrio poliocephalus",
+   "common_name": "Gray-headed Swamphen",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Prinia buchanani",
+   "common_name": "Rufous-fronted Prinia",
+   "source": "occurrence model",
+   "sites_w": 3,
+   "sites_e": 1
+  },
+  {
+   "scientific_name": "Prinia sylvatica",
+   "common_name": "Jungle Prinia",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Pseudibis papillosa",
+   "common_name": "Red-naped Ibis",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Psilopogon lineatus",
+   "common_name": "Lineated Barbet",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Psittacula eupatria",
+   "common_name": "Alexandrine Parakeet",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Pterocles exustus",
+   "common_name": "Chestnut-bellied Sandgrouse",
+   "source": "occurrence model",
+   "sites_w": 8,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Ptyonoprogne concolor",
+   "common_name": "Dusky Crag-Martin",
+   "source": "occurrence model",
+   "sites_w": 13,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Pycnonotus xantholaemus",
+   "common_name": "Yellow-throated Bulbul",
+   "source": "occurrence model",
+   "sites_w": 3,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Rallina eurizonoides",
+   "common_name": "Slaty-legged Crake",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 3
+  },
+  {
+   "scientific_name": "Rhipidura albicollis",
+   "common_name": "White-throated Fantail",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Rhipidura albogularis",
+   "common_name": "Spot-breasted Fantail",
+   "source": "occurrence model",
+   "sites_w": 8,
+   "sites_e": 7
+  },
+  {
+   "scientific_name": "Riparia chinensis",
+   "common_name": "Gray-throated Martin",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Riparia riparia",
+   "common_name": "Bank Swallow",
+   "source": "occurrence model",
+   "sites_w": 13,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Rostratula benghalensis",
+   "common_name": "Greater Painted-Snipe",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Saxicola maurus",
+   "common_name": "Siberian Stonechat",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Spatula clypeata",
+   "common_name": "Northern Shoveler",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Spatula querquedula",
+   "common_name": "Garganey",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Spilornis cheela",
+   "common_name": "Crested Serpent-Eagle",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Sterna aurantia",
+   "common_name": "River Tern",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Streptopelia decaocto",
+   "common_name": "Eurasian Collared-Dove",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Streptopelia orientalis",
+   "common_name": "Oriental Turtle-Dove",
+   "source": "occurrence model",
+   "sites_w": 9,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Streptopelia senegalensis",
+   "common_name": "Laughing Dove",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Streptopelia tranquebarica",
+   "common_name": "Red Collared-Dove",
+   "source": "occurrence model",
+   "sites_w": 6,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Strix leptogrammica",
+   "common_name": "Brown Wood-Owl",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Sturnia blythii",
+   "common_name": "Malabar Starling",
+   "source": "occurrence model",
+   "sites_w": 14,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Sturnia malabarica",
+   "common_name": "Chestnut-tailed Starling",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Sturnia pagodarum",
+   "common_name": "Brahminy Starling",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Surniculus dicruroides",
+   "common_name": "Fork-tailed Drongo-Cuckoo",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Taccocua leschenaultii",
+   "common_name": "Sirkeer Malkoha",
+   "source": "occurrence model",
+   "sites_w": 2,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Tachybaptus ruficollis",
+   "common_name": "Little Grebe",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tadorna ferruginea",
+   "common_name": "Ruddy Shelduck",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tephrodornis sylvicola",
+   "common_name": "Malabar Woodshrike",
+   "source": "occurrence model",
+   "sites_w": 11,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Threskiornis melanocephalus",
+   "common_name": "Black-headed Ibis",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Timalia pileata",
+   "common_name": "Chestnut-capped Babbler",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 2
+  },
+  {
+   "scientific_name": "Treron bicinctus",
+   "common_name": "Orange-breasted Green-Pigeon",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Tringa erythropus",
+   "common_name": "Spotted Redshank",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tringa glareola",
+   "common_name": "Wood Sandpiper",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tringa nebularia",
+   "common_name": "Common Greenshank",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tringa ochropus",
+   "common_name": "Green Sandpiper",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tringa stagnatilis",
+   "common_name": "Marsh Sandpiper",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Tringa totanus",
+   "common_name": "Common Redshank",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Turdus unicolor",
+   "common_name": "Tickell's Thrush",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Turnix suscitator",
+   "common_name": "Barred Buttonquail",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Turnix sylvaticus",
+   "common_name": "Small Buttonquail",
+   "source": "occurrence model",
+   "sites_w": 1,
+   "sites_e": 5
+  },
+  {
+   "scientific_name": "Tyto alba",
+   "common_name": "Barn Owl",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Upupa epops",
+   "common_name": "Eurasian Hoopoe",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Vanellus cinereus",
+   "common_name": "Gray-headed Lapwing",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Vanellus duvaucelii",
+   "common_name": "River Lapwing",
+   "source": "occurrence model",
+   "sites_w": 0,
+   "sites_e": 4
+  },
+  {
+   "scientific_name": "Vanellus indicus",
+   "common_name": "Red-wattled Lapwing",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Vanellus malabaricus",
+   "common_name": "Yellow-wattled Lapwing",
+   "source": "occurrence model",
+   "sites_w": 15,
+   "sites_e": 9
+  },
+  {
+   "scientific_name": "Zapornia fusca",
+   "common_name": "Ruddy-breasted Crake",
+   "source": "occurrence model",
+   "sites_w": 3,
+   "sites_e": 8
+  },
+  {
+   "scientific_name": "Zapornia pusilla",
+   "common_name": "Baillon's Crake",
+   "source": "occurrence model",
+   "sites_w": 4,
+   "sites_e": 6
+  },
+  {
+   "scientific_name": "Accipiter virgatus",
+   "common_name": "Besra",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Aerodramus unicolor",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Alcedo meninting",
+   "common_name": "Blue-eared Kingfisher",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Anthus nilghiriensis",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Aquila fasciata",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Batrachostomus moniliger",
+   "common_name": "Sri Lanka Frogmouth",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Bubo nipalensis",
+   "common_name": "Spot-bellied Eagle-Owl",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Buceros bicornis",
+   "common_name": "Great Hornbill",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ceyx erithaca",
+   "common_name": "Black-backed Dwarf-Kingfisher",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ciconia episcopus",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Corvus culminatus",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Coturnix coturnix",
+   "common_name": "Common Quail",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Cuculus poliocephalus",
+   "common_name": "Lesser Cuckoo",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Dinopium javanense",
+   "common_name": "Common Flameback",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ducula cuprea",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Ficedula ruficauda",
+   "common_name": "Rusty-tailed Flycatcher",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Galloperdix lunulata",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Gorsachius melanolophus",
+   "common_name": "Malayan Night-Heron",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Gyps bengalensis",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Gyps indicus",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hierococcyx sparverioides",
+   "common_name": "Large Hawk-Cuckoo",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hirundapus giganteus",
+   "common_name": "Brown-backed Needletail",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Hirundo domicola",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Leptoptilos javanicus",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Locustella certhiola",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Locustella naevia",
+   "common_name": "Common Grasshopper-Warbler",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Lophotriorchis kienerii",
+   "common_name": "Rufous-bellied Eagle",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Neophron percnopterus",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Nisaetus kelaarti",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Perdicula erythrorhyncha",
+   "common_name": "Painted Bush-Quail",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Phodilus assimilis",
+   "common_name": "Sri Lanka Bay-Owl",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Pterorhinus delesserti",
+   "common_name": "Wayanad Laughingthrush",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Salpornis spilonota",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Sarcogyps calvus",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Schoenicola platyurus",
+   "common_name": "Broad-tailed Grassbird",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Scolopax rusticola",
+   "common_name": "Eurasian Woodcock",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Sitta castanea",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Synoicus chinensis",
+   "common_name": "Blue-breasted Quail",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Turnix tanki",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Zoonavena sylvatica",
+   "common_name": "",
+   "source": "curated"
+  },
+  {
+   "scientific_name": "Zoothera neilgherriensis",
+   "common_name": "",
+   "source": "curated"
+  }
+ ],
+ "synonyms": {
+  "Leptocoma minima": "Cinnyris minimus",
+  "Streptopelia chinensis": "Spilopelia chinensis",
+  "Curruca curruca": "Sylvia curruca",
+  "Argya striata": "Turdoides striata",
+  "Argya subrufa": "Turdoides subrufa",
+  "Dumetia atriceps": "Rhopocichla atriceps",
+  "Brachypteryx major": "Sholicola major",
+  "Ducula badia": "Ducula cuprea"
+ },
+ "non_birds": [
+  "Acris crepitans",
+  "Acris gryllus",
+  "Allonemobius allardi",
+  "Allonemobius tinnulus",
+  "Allonemobius walkeri",
+  "Alouatta pigra",
+  "Amblycorypha alexanderi",
+  "Amblycorypha longinicta",
+  "Amblycorypha oblongifolia",
+  "Amblycorypha rotundifolia",
+  "Anaxipha exigua",
+  "Anaxyrus americanus",
+  "Anaxyrus canorus",
+  "Anaxyrus cognatus",
+  "Anaxyrus fowleri",
+  "Anaxyrus houstonensis",
+  "Anaxyrus microscaphus",
+  "Anaxyrus quercicus",
+  "Anaxyrus speciosus",
+  "Anaxyrus terrestris",
+  "Anaxyrus woodhousii",
+  "Canis latrans",
+  "Canis lupus",
+  "Conocephalus brevipennis",
+  "Conocephalus fasciatus",
+  "Cyrtoxipha columbiana",
+  "Dog",
+  "Dryophytes andersonii",
+  "Dryophytes arenicolor",
+  "Dryophytes avivoca",
+  "Dryophytes chrysoscelis",
+  "Dryophytes cinereus",
+  "Dryophytes femoralis",
+  "Dryophytes gratiosus",
+  "Dryophytes squirellus",
+  "Dryophytes versicolor",
+  "Eleutherodactylus planirostris",
+  "Engine",
+  "Environmental",
+  "Eunemobius carolinus",
+  "Eunemobius confusus",
+  "Fireworks",
+  "Gryllus assimilis",
+  "Gryllus fultoni",
+  "Gryllus pennsylvanicus",
+  "Gryllus rubens",
+  "Gun",
+  "Human non-vocal",
+  "Human vocal",
+  "Human whistle",
+  "Hyliola regilla",
+  "Incilius valliceps",
+  "Lithobates catesbeianus",
+  "Lithobates clamitans",
+  "Lithobates palustris",
+  "Lithobates sylvaticus",
+  "Miogryllus saussurei",
+  "Neoconocephalus bivocatus",
+  "Neoconocephalus ensiger",
+  "Neoconocephalus retusus",
+  "Neoconocephalus robustus",
+  "Neonemobius cubensis",
+  "Noise",
+  "Odocoileus virginianus",
+  "Oecanthus celerinictus",
+  "Oecanthus exclamationis",
+  "Oecanthus fultoni",
+  "Oecanthus nigricornis",
+  "Oecanthus niveus",
+  "Oecanthus pini",
+  "Oecanthus quadripunctatus",
+  "Orchelimum agile",
+  "Orchelimum concinnum",
+  "Orchelimum pulchellum",
+  "Orocharis saltator",
+  "Phyllopalpus pulchellus",
+  "Power tools",
+  "Pseudacris brimleyi",
+  "Pseudacris clarkii",
+  "Pseudacris crucifer",
+  "Pseudacris feriarum",
+  "Pseudacris nigrita",
+  "Pseudacris ocularis",
+  "Pseudacris ornata",
+  "Pseudacris streckeri",
+  "Pseudacris triseriata",
+  "Pterophylla camellifolia",
+  "Scaphiopus couchii",
+  "Sciurus carolinensis",
+  "Scudderia curvicauda",
+  "Scudderia furcata",
+  "Scudderia texensis",
+  "Siren",
+  "Spea bombifrons",
+  "Tamias striatus",
+  "Tamiasciurus hudsonicus"
+ ]
+}
