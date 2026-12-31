@@ -241,3 +241,4 @@ With a location supplied, it also applies to bats. Check "Recording location" in
 * The offline baseline is a weak, clip-level model. A real CNN needs labelled field data and a GPU.
 * Not built yet: Silero-VAD speech removal, a FastAPI service, real range polygons.
 * GIS speed is a lower bound: it can exclude a single animal, never confirm one.
+Submitted by Team Cynera — CWS BioAcoustic Guard Prototype
